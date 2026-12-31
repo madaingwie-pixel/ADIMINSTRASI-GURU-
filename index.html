@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff7f9" />
+  <meta name="description" content="Administrasi Guru: presensi harian, rekap bulanan, nilai dan rata-rata, serta catatan siswa." />
+  <title>Administrasi Guru</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Administrasi Guru</h1>
+      <p class="subtitle">ENJOY YOUR ENGLISH • Presensi, Nilai &amp; Catatan</p>
+    </div>
+    <button type="button" id="installBtn" class="btn-install" hidden>Pasang</button>
+  </header>
+
+  <main class="container">
+    <!-- TAB BERANDA -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="stats-grid">
+        <div class="card stat">
+          <span class="stat-label">Total Siswa</span>
+          <strong id="statStudents" class="stat-value">0</strong>
+        </div>
+        <div class="card stat">
+          <span class="stat-label">Hadir Hari Ini</span>
+          <strong id="statPresent" class="stat-value">0</strong>
+        </div>
+        <div class="card stat">
+          <span class="stat-label">Rata-Rata Nilai</span>
+          <strong id="statAvg" class="stat-value">0.0</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tambah Siswa Cepat</h2>
+        <form id="addStudentForm" class="inline-form">
+          <input type="text" id="studentName" placeholder="Nama siswa (mis. Budi Santoso)" required />
+          <input type="text" id="studentClass" placeholder="Kelas (mis. X TKRO 1)" required />
+          <button type="submit" class="btn-primary">Simpan</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Cadangkan &amp; Pulihkan Data</h2>
+        <p class="muted">Data tersimpan lokal di browser (`localStorage`). Lakukan Backup JSON rutin sebelum ganti HP atau bersihkan data.</p>
+        <div class="actions-row">
+          <button type="button" id="exportJsonBtn" class="btn-secondary">Backup JSON</button>
+          <label class="btn-secondary file-label">
+            Restore JSON
+            <input type="file" id="importJsonInput" accept="application/json" hidden />
+          </label>
+          <button type="button" id="exportCsvBtn" class="btn-secondary">Export Rekap CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB ABSENSI & REKAP BULANAN -->
+    <section id="tab-attendance" class="tab-panel">
+      <div class="card">
+        <div class="row-between">
+          <h2>Absensi Harian</h2>
+          <input type="month" id="monthPicker" />
+        </div>
+        <div class="row-between date-row">
+          <label for="datePicker">Tanggal:</label>
+          <input type="date" id="datePicker" />
+        </div>
+        <div id="attendanceList" class="stack"></div>
+      </div>
+
+      <div class="card">
+        <h2>Rekap Bulanan</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Siswa</th>
+                <th>H</th>
+                <th>I</th>
+                <th>S</th>
+                <th>A</th>
+                <th>% Hadir</th>
+              </tr>
+            </thead>
+            <tbody id="recapBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB NILAI -->
+    <section id="tab-grades" class="tab-panel">
+      <div class="card">
+        <h2>Daftar Nilai &amp; Rata-Rata</h2>
+        <div id="gradesList" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB CATATAN GURU -->
+    <section id="tab-notes" class="tab-panel">
+      <div class="card">
+        <h2>Catatan Guru</h2>
+        <form id="noteForm" class="stack">
+          <select id="noteStudentSelect" required></select>
+          <textarea id="noteText" rows="3" placeholder="Tulis catatan perkembangan, sikap, atau tindak lanjut..." required></textarea>
+          <button type="submit" class="btn-primary">Tambah Catatan</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Riwayat Catatan</h3>
+        <div id="notesList" class="stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button type="button" class="nav-btn active" data-tab="home">Beranda</button>
+    <button type="button" class="nav-btn" data-tab="attendance">Absen</button>
+    <button type="button" class="nav-btn" data-tab="grades">Nilai</button>
+    <button type="button" class="nav-btn" data-tab="notes">Catatan</button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>
