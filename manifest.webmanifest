@@ -1,0 +1,10 @@
+{
+  "name": "Administrasi Guru",
+  "short_name": "Admin Guru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdf7f8",
+  "theme_color": "#fff7f9",
+  "icons": []
+}
