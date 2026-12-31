@@ -6,5 +6,11 @@
   "display": "standalone",
   "background_color": "#fdf7f8",
   "theme_color": "#fff7f9",
-  "icons": []
+  "icons": [
+    {
+      "src": "./IMG_20261216_045753.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
 }
